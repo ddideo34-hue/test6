@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WebView Detection Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: #000;
+    }
+    h1 {
+      font-size: 22px;
+    }
+    p {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<h1 id="status">Checking...</h1>
+<p id="ua"></p>
+
+<script>
+  (function () {
+    var userAgent = navigator.userAgent || "";
+
+    var isInstagram =
+      userAgent.indexOf("Instagram") > -1 ||
+      userAgent.indexOf("FBAN") > -1 ||
+      userAgent.indexOf("FBAV") > -1;
+
+    if (isInstagram) {
+      document.body.style.backgroundColor = "red";
+      document.getElementById("status").innerText =
+        "Instagram WebView DETECTED";
+    } else {
+      document.body.style.backgroundColor = "yellow";
+      document.getElementById("status").innerText =
+        "NOT Instagram WebView";
+    }
+
+    document.getElementById("ua").innerText =
+      "User Agent: " + userAgent;
+  })();
+</script>
+
+</body>
+</html>
